@@ -35,6 +35,13 @@ def generate_launch_description():
             parameters=[params]
         ),
 
+        Node(
+            package='nav2_collision_monitor',
+            executable='collision_monitor',
+            output='screen',
+            parameters=[params]
+        ),
+
         # manages planner_server and controller_server
         Node(
             package='nav2_bt_navigator',
@@ -54,7 +61,7 @@ def generate_launch_description():
                 name='lifecycle_manager_planner',
                 output='screen',
                 parameters=[{'autostart': True},
-                            {'node_names': ['planner_server', 'controller_server', 'bt_navigator'],
+                            {'node_names': ['planner_server', 'controller_server', 'collision_monitor', 'bt_navigator'],
                 }],
             ),
         ])

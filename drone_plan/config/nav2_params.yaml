@@ -112,13 +112,13 @@ controller_server:
       motion_model: "Omni"  # can move sideways
       Omni:
         plugin: "mppi::OmniMotionModel"
-      time_steps: 40  # looks 4 s ahead
+      time_steps: 40                  # looks 4 s ahead
       model_dt: 0.1
-      batch_size: 1000  # paths tried each cycle
-      vx_max: 0.3 # m/s
+      batch_size: 1000                # paths tried each cycle
+      vx_max: 0.3                     # m/s
       vx_min: -0.3
       vy_max: 0.3
-      wz_max: 0.0 # never turn
+      wz_max: 0.0                     # never turn
       vx_std: 0.15
       vy_std: 0.15
       wz_std: 0.01
@@ -127,3 +127,31 @@ controller_server:
       ay_max: 0.5
       ay_min: -0.5
       critics: ["ConstraintCritic", "CostCritic", "GoalCritic", "PathAlignCritic", "PathFollowCritic"]
+
+# last collision sanity check for velocity commands
+collision_monitor:
+  ros__parameters:
+    base_frame_id: base_link
+    odom_frame_id: odom
+    cmd_vel_in_topic: cmd_vel         # controller_server -> /cmd_vel
+    cmd_vel_out_topic: cmd_vel_safe   # collision_monitor -> /cmd_vel_safe -> vel_bridge
+    state_topic: collision_monitor_state
+    transform_tolerance: 0.3
+    source_timeout: 0.5               # LiDAR silent
+    stop_pub_timeout: 1.0
+    
+    polygons: ["safety_circle"]
+    safety_circle:
+      type: "circle"
+      radius: 0.40                    # drone is ~76 cm diagonally
+      action_type: "approach"
+      time_before_collision: 1.5
+      simulation_time_step: 0.1
+      min_points: 4
+      visualize: true
+      polygon_pub_topic: safety_circle
+
+    observation_sources: ["scan"]
+    scan:
+      type: "scan"
+      topic: /scan
