@@ -27,6 +27,7 @@ setup(
         'console_scripts': [
             'pose_publisher = drone_bridge.pose_publisher:main',
             'origin_publisher = drone_bridge.origin_publisher:main',
+            'velocity_bridge = drone_bridge.velocity_bridge:main'
         ],
     },
 )

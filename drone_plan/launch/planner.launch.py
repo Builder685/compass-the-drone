@@ -35,11 +35,19 @@ def generate_launch_description():
             parameters=[params]
         ),
 
+        # sanity check vel_cmd -> safe_vel_cmd
         Node(
             package='nav2_collision_monitor',
             executable='collision_monitor',
             output='screen',
             parameters=[params]
+        ),
+
+        # safe_vel_cmd -> mavros
+        Node(
+            package='drone_bridge',
+            executable='velocity_bridge',
+            output='screen',
         ),
 
         # manages planner_server and controller_server
