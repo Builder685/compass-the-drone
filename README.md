@@ -36,10 +36,9 @@ ros_ws/                                           # ROS workspace
 ├── install/
 └── log/
 ```
-<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/pose_diagram_transparent.png"/>
-<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/pose_diagram.png"/>
-<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/planning_diagram.png"/>
-<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/planning_diagram_transparent.png"/>
+
+<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/pose_diagram_light.png"/>
+<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/planning_diagram_light.png"/>
 
 ### Hardware
 A small diagram showcasing the more relevant parts of the drone. The Raspberry Pi 5 is mainly responsible for giving out commands for the flight controller to follow. On the other hand, the Pixhawk flight controller is mainly responsible for maintaining stability and controlling actuators.
