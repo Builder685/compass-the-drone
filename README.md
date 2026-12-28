@@ -8,7 +8,8 @@ Compass is a fully autonomous quadcopter built to navigate around obstacles in G
 Compass utilizes 2D Simultaneous Localization and Mapping (SLAM) to navigate its environment. Having the ability to move in 3 dimensions, it is limited to only acknowledging the horizontal plane, and therefore can only operate where obstacles such as walls and furniture are vertically consistent. SLAM is also used to help stabilize the drone by sending the flight controller its horizontal position and yaw orientation. With its current configuration, I suggest using [Foxglove](https://foxglove.dev/download) to view the SLAM map, the costmap, the planned path, and to set goal points.
 
 ### Software
-A small file tree explaining the purpose of each directory and where certain files are. This ROS stack runs on the Raspberry Pi 5.
+
+i. A small file tree explaining the purpose of each directory and where certain files are. This ROS stack runs on the Raspberry Pi 5.
 
 ```text
 ros_ws/                                           # ROS workspace
@@ -37,7 +38,13 @@ ros_ws/                                           # ROS workspace
 └── log/
 ```
 
+ii. This is a diagram showcasing how LiDAR scans are used to help the flight controller stabilize by providing horizontal positioning along with yaw orientation. SLAM is not only for path planning and obstacle avoidance but also for pose estimation.
+
 <img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/pose_diagram_light.png"/>
+
+
+iii. This is a diagram showcasing how a simple "click" on the map turns into commands controlling the drone. In this case, Foxglove is used to generate the target positions that go into `/goal_poses`. With the target position, the `planner_server` generates a path to the goal, the `controller_server` calculates the velocity commands that follow said path, the `collision_monitor` checks if the velocity commands are safe, and the `velocity_bridge` translates those commands to something the flight controller understands.
+
 <img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/planning_diagram_light.png"/>
 
 ### Hardware
