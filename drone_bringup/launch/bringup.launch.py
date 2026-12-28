@@ -77,7 +77,7 @@ def generate_launch_description():
             ],
         ),
 
-        # Lidar Driver
+        # LiDAR Driver
         IncludeLaunchDescription(
             PythonLaunchDescriptionSource(sllidar_launch),
             launch_arguments={
