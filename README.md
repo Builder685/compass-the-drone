@@ -6,9 +6,11 @@ Compass is a fully autonomous quadcopter built to navigate around obstacles in G
 I've personally always been fascinated with ground robots doing 2D SLAM but I've never seen a drone do it.
 
 ## Design Architecture
-Compass utilizes 2D Simultaneous Localization and Mapping (SLAM) from [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox) to navigate in its environment. Having the ability to move in 3 dimensions, Compass is limited to only acknowledging the horizontal plane, and therefore can only operate where obstacles such as walls are vertically consistent.
+Compass utilizes 2D Simultaneous Localization and Mapping (SLAM) from [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox) to navigate in its environment. Having the ability to move in 3 dimensions, it is limited to only acknowledging the horizontal plane, and therefore can only operate where obstacles such as walls and furniture are vertically consistent.
 
 ### Software
+A small file tree explaining the purpose of each directory and where certain files are.
+
 ```text
 ros_ws/                                           # ROS workspace
 ├── src/                                          # src → compass-the-drone
@@ -35,3 +37,8 @@ ros_ws/                                           # ROS workspace
 ├── install/
 └── log/
 ```
+
+### Hardware
+A small diagram showcasing the different parts of the drone.
+
+<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/hardware_diagram.png" />
