@@ -106,16 +106,16 @@ def generate_launch_description():
             output='screen',
         ),
 
-        # set estimator origin
-        Node(
-            package='drone_bridge',
-            executable='origin_publisher',
-            output='screen',
+        # set estimator origin (off for now: set it by hand in QGroundControl before arming)
+        # Node(
+        #     package='drone_bridge',
+        #     executable='origin_publisher',
+        #     output='screen',
 
-            # example coordinates
-            parameters=[{
-                'latitude': 37.0,
-                'longitude': -122.0,
-            }]
-        )
+        #     # example coordinates
+        #     parameters=[{
+        #         'latitude': 37.0,
+        #         'longitude': -122.0,
+        #     }]
+        # )
     ])
