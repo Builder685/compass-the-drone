@@ -1,0 +1,37 @@
+# Compass the Drone
+## A fully autonomous indoor multirotor UAV
+<img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/compass_demo_spedup.gif"/>
+
+Compass is a fully autonomous quadcopter built to navigate around obstacles in GPS-denied environments. Given a goal position, Compass can simultaneously map its environment, localize itself within said environment, and plan a path to the goal avoiding all obstacles, all in real time.
+I've personally always been fascinated with ground robots doing 2D SLAM but I've never seen a drone do it.
+
+## Design Architecture
+Compass utilizes 2D Simultaneous Localization and Mapping (SLAM) from [slam_toolbox](https://github.com/SteveMacenski/slam_toolbox) to navigate in its environment. Having the ability to move in 3 dimensions, Compass is limited to only acknowledging the horizontal plane, and therefore can only operate where obstacles such as walls are vertically consistent.
+
+### Software
+```text
+ros_ws/                                           # ROS workspace
+├── src/                                          # src → compass-the-drone
+│   ├── drone_bridge/                             # sends SLAM position estimates and Nav2 velocity commands
+│   │   └── drone_bridge/
+│   │       ├── pose_publisher.py
+│   │       └── velocity_bridge.py
+│   ├── drone_bringup/                            # starts the LiDAR, odometry, SLAM, Foxglove, and MAVROS
+│   │   ├── config/
+│   │   │   └── mapper_params_online_async.yaml
+│   │   └── launch/
+│   │       └── bringup.launch.py
+│   ├── drone_plan/                               # Nav2 path planning, obstacle avoidance, and velocity commands
+│   │   ├── config/
+│   │   │   └── nav2_params.yaml
+│   │   └── launch/
+│   │       └── planner.launch.py
+│   ├── rf2o_laser_odometry/
+│   ├── sllidar_ros2/
+│   ├── .gitignore
+│   ├── LICENSE
+│   └── README.md
+├── build/
+├── install/
+└── log/
+```
