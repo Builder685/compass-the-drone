@@ -42,3 +42,4 @@ ros_ws/                                           # ROS workspace
 A small diagram showcasing the different parts of the drone.
 
 <img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/hardware_diagram.png" />
+Compass uses an optical flow sensor and a downward-facing ToF sensor for basic positioning. Since optical flow can only indirectly estimate horizontal position by integrating velocity, it tends to accumulate errors and drift. Therefore, SLAM is needed to directly calculate horizontal position and mitigate this drifting tendency. Combined, the optical flow sensor, ToF sensor, and SLAM successfully keeps the UAV in position but as time goes on, the SLAM map degrades due to small but continuous vibrations and changes in pitch/roll.
