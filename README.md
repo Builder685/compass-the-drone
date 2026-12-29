@@ -5,7 +5,7 @@
 Compass is a fully autonomous quadcopter built to navigate around obstacles in GPS-denied environments. Given a goal position, Compass can simultaneously map its environment, localize itself within said environment, and plan a path to the goal while avoiding all obstacles, all in real time. I've personally always been fascinated with ground robots doing 2D SLAM but I've never seen a drone do it.
 
 ## Design Architecture
-Despite having the ability to move in 3 dimensions, due to the limitations of 2D LiDAR SLAM, Compass only operates in an environment where obstacles such as walls and furniture are vertically consistent such that all possible horizontal planes are the same. SLAM is also used to help stabilize the drone by sending the flight controller its horizontal position and yaw orientation.
+Despite having the ability to move in 3 dimensions, due to the limitations of 2D LiDAR SLAM, Compass best operates in an environment where obstacles such as walls and furniture are vertically consistent such that all possible horizontal planes are the same. SLAM is also used to help stabilize the drone by sending the flight controller its horizontal position and yaw orientation.
 
 ### Software
 ```text
