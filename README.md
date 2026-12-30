@@ -1,8 +1,8 @@
 # Compass the Drone
-## A Fully Autonomous Indoor Multirotor UAV
+## An Autonomous Indoor Multirotor UAV
 <img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/compass_demo_spedup.gif"/>
 
-Compass is a fully autonomous quadcopter built to navigate around obstacles in GPS-denied environments. Given a goal position, Compass can simultaneously map its environment, localize itself within said environment, and plan a path to the goal while avoiding all obstacles, all in real time. I've personally always been fascinated with ground robots doing 2D SLAM but I've never seen a drone do it.
+Compass is an autonomous quadcopter built to navigate around obstacles in GPS-denied environments. Given a goal position, Compass can simultaneously map its environment, localize itself within said environment, and plan a path to the goal while avoiding all obstacles, all in real time. I've personally always been fascinated with ground robots doing 2D SLAM but I've never seen a drone do it.
 
 ## Design Architecture
 Although Compass can move in three dimensions, its 2D LiDAR sees only a single horizontal slice of its surroundings. Therefore, it works best when obstacles such as walls and furniture have a consistent shape at all heights. Otherwise, changes in altitude can distort the SLAM map, and anything above or below the scan plane may go undetected. SLAM also provides the flight controller with horizontal positioning and orientation, aiding in flight stability.
