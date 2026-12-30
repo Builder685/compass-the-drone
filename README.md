@@ -34,7 +34,7 @@ ros_ws/                                           # ROS workspace
 ├── install/
 └── log/
 ```
-The software stack is designed to run on Ubuntu 26.04 with ROS2 Lyrical Luth. The drone runs on ArduPilot 4.7.1 firmware. 
+The software stack is designed to run on Ubuntu 26.04 with ROS 2 Lyrical Luth. The drone runs on ArduPilot 4.7.1 firmware. 
 
 ### Hardware
 <img src="https://github.com/Builder685/compass-the-drone/blob/main/assets/hardware_diagram.png" />
